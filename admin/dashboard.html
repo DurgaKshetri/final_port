@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Durga Bahadur Kshetri</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="scatter-bg"></div>
+
+<div class="admin-body">
+
+  <aside class="sidebar">
+    <div class="brand"><span>#</span> Admin</div>
+    <button class="nav-item active" data-panel="overview">Overview</button>
+    <button class="nav-item" data-panel="blogs">Blogs</button>
+    <button class="nav-item" data-panel="projects">Projects</button>
+    <button class="nav-item" data-panel="certificates">Certificates</button>
+    <button class="nav-item" data-panel="messages">Messages</button>
+    <div class="sidebar-footer">
+      <a href="../index.html">← View site</a>
+      <a href="login.html" id="logout-link">Log out</a>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="admin-panel active" id="panel-overview">
+      <div class="admin-topbar"><h1>Overview</h1></div>
+      <div class="admin-stats">
+        <div class="glass admin-stat"><div class="num" id="stat-blogs">0</div><div class="label">Total Blogs</div></div>
+        <div class="glass admin-stat"><div class="num" id="stat-projects">0</div><div class="label">Projects</div></div>
+        <div class="glass admin-stat"><div class="num" id="stat-certs">0</div><div class="label">Certificates</div></div>
+        <div class="glass admin-stat"><div class="num" id="stat-messages">0</div><div class="label">Messages</div></div>
+        <div class="glass admin-stat"><div class="num" id="stat-pending">0</div><div class="label">Pending Posts</div></div>
+      </div>
+      <div class="glass" style="padding:26px;">
+        <h3 style="margin-bottom:10px;">Quick actions</h3>
+        <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:18px;">Jump straight to adding new content. New items are created as <strong>pending</strong> until approved.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="switchPanel('blogs'); openForm('blog')">+ Add Blog</button>
+          <button class="btn btn-primary btn-sm" onclick="switchPanel('projects'); openForm('project')">+ Add Project</button>
+          <button class="btn btn-primary btn-sm" onclick="switchPanel('certificates'); openForm('certificate')">+ Add Certificate</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOGS ============ -->
+    <section class="admin-panel" id="panel-blogs">
+      <div class="panel-head">
+        <h1>Blogs</h1>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="toggleExport('blog')">Export JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('blog')">+ Add Blog</button>
+        </div>
+      </div>
+      <div class="glass table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="blogs-tbody"></tbody>
+        </table>
+      </div>
+      <div class="export-box" id="export-blog" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:.8rem;color:var(--text-muted);">Paste this into <code>data/blogs.json</code> to publish your changes.</span>
+          <button class="btn btn-ghost btn-sm" onclick="copyExport('blog')">Copy</button>
+        </div>
+        <textarea id="export-blog-text" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="admin-panel" id="panel-projects">
+      <div class="panel-head">
+        <h1>Projects</h1>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="toggleExport('project')">Export JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('project')">+ Add Project</button>
+        </div>
+      </div>
+      <div class="glass table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="projects-tbody"></tbody>
+        </table>
+      </div>
+      <div class="export-box" id="export-project" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:.8rem;color:var(--text-muted);">Paste this into <code>data/projects.json</code> to publish your changes.</span>
+          <button class="btn btn-ghost btn-sm" onclick="copyExport('project')">Copy</button>
+        </div>
+        <textarea id="export-project-text" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATES ============ -->
+    <section class="admin-panel" id="panel-certificates">
+      <div class="panel-head">
+        <h1>Certificates</h1>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="toggleExport('certificate')">Export JSON</button>
+          <button class="btn btn-primary btn-sm" onclick="openForm('certificate')">+ Add Certificate</button>
+        </div>
+      </div>
+      <div class="glass table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="certificates-tbody"></tbody>
+        </table>
+      </div>
+      <div class="export-box" id="export-certificate" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono" style="font-size:.8rem;color:var(--text-muted);">Paste this into <code>data/certificates.json</code> to publish your changes.</span>
+          <button class="btn btn-ghost btn-sm" onclick="copyExport('certificate')">Copy</button>
+        </div>
+        <textarea id="export-certificate-text" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- ============ MESSAGES ============ -->
+    <section class="admin-panel" id="panel-messages">
+      <div class="admin-topbar"><h1>Messages</h1></div>
+      <div class="glass" style="padding:26px;">
+        <p style="color:var(--text-muted);font-size:.9rem;">The contact form currently submits in the browser only, so there's no live inbox yet. Connect it to a backend or a form service (e.g. an email API) and messages will list here.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ ADD/EDIT MODAL ============ -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal glass" style="position:relative;max-width:560px;">
+    <button class="modal-close" onclick="closeForm()" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <div class="modal-content">
+      <h2 id="form-title" style="margin-bottom:20px;">Add Item</h2>
+      <form class="admin-form" id="item-form"></form>
+    </div>
+  </div>
+</div>
+
+<div id="toast-stack"></div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

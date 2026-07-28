@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Durga Bahadur Kshetri</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="scatter-bg"></div>
+
+<div class="login-wrap">
+  <div class="glass login-card reveal in">
+    <span class="cell-label">admin/login.py</span>
+    <h1>Admin Login</h1>
+    <p class="hint">Sign in to manage blogs, projects, and certificates.</p>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="admin" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <div class="login-note">
+      Demo credentials — <strong>admin</strong> / <strong>admin123</strong><br>
+      This is a front-end only demo: there's no server, so the login check runs
+      in the browser and content edits live in memory for the session, with an
+      export tool for saving changes back into the JSON files.
+    </div>
+
+    <p class="text-center mono" style="font-size:.78rem;color:var(--text-faint);margin-top:20px;">
+      <a href="../index.html">← Back to site</a>
+    </p>
+  </div>
+</div>
+
+<div id="toast-stack"></div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+
+  // Demo-only credential check. A real deployment must verify credentials
+  // against a server-side auth service, never in client-side JavaScript.
+  if(user === 'admin' && pass === 'admin123'){
+    // No browser storage is used for the session flag — the auth signal is
+    // passed via a URL parameter to the dashboard instead.
+    window.location.href = 'dashboard.html?auth=1';
+  } else {
+    const stack = document.getElementById('toast-stack');
+    const el = document.createElement('div');
+    el.className = 'toast error';
+    el.innerHTML = '<span class="dot"></span><span>Invalid username or password</span>';
+    stack.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 3000);
+  }
+});
+</script>
+</body>
+</html>
