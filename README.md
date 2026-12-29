@@ -2,9 +2,9 @@
 
 A responsive personal portfolio built with plain HTML, CSS, and vanilla JavaScript — no frameworks, no build step.
 
-## Design concept — "The Notebook"
+## Design
 
-The visual identity is built around the site owner's own subject matter: Python and data. The hero reads like an executed Jupyter/terminal cell (a typing "console" line, a `profile.py` window), section eyebrows are numbered like code cells (`# 01 about.py`), and a faint scatter-plot dot grid sits behind the content as a nod to data science. Colors: near-black `#0B0F14` background, signal teal `#5EEAD4` and warm amber `#F5A623` accents, `Space Grotesk` for display type, `Inter` for body copy, `JetBrains Mono` for code-flavored labels.
+One long home page (`index.html`) with the sections Home, About, Projects, Experience, Education, Skills, Blog and Contact. The look is plain black and white with large headings, square buttons and a blue accent (`#003b92`). Every section has the same background. Fonts: `Familjen Grotesk` for text and `Playfair Display` for the accent words. The Blog section reads approved posts from `data/blogs.json`.
 
 ## Running it locally
 
@@ -38,7 +38,7 @@ portfolio/
 │   ├── style.css         Design system + all public pages
 │   └── admin.css         Dashboard-only styles
 ├── js/
-│   ├── main.js            theme, nav, typing animation, reveal, skill bars, counters, toasts
+│   ├── main.js            nav, typing animation, reveal, skill bars, counters, toasts
 │   ├── projects.js         projects.html rendering, search, filter, modal
 │   ├── blog.js             blog.html rendering, search, filter, modal
 │   ├── certificates.js     certificates.html rendering

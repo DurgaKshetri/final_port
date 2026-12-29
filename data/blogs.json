@@ -1,9 +1,1 @@
-[{
-    "id": 1,
-    "title": "Beginning My AI Journey",
-    "date": "2026-07-26",
-    "category": "AI",
-    "description": "A beginner's reflection on learning Python, AI concepts, and building a Cats vs Dogs classifier while seeking an internship.",
-    "content": "I am a B.Sc. CSIT student interested in Artificial Intelligence, Data Science, and Machine Learning. I am currently learning Python and exploring basic AI concepts and tools.\n\nAs part of my learning, I worked on a simple Cats vs Dogs image classification project. While working on it, I learned about datasets, image processing, and CNNs. I also faced many errors, which helped me learn more about coding and problem-solving.\n\nI am still a beginner and have a lot to learn. I am currently looking for an AI internship to gain practical experience, improve my skills, and learn from experienced professionals. This is just the beginning of my journey in AI and Data Science.",
-    "status": "approved"
-}]
+[]

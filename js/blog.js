@@ -1,9 +1,10 @@
 /* =========================================================================
-   blog.js — renders only approved blog posts on blog.html
+   blog.js — renders only approved blog posts in the Blog section of index.html
    ========================================================================= */
 
 let ALL_POSTS = [];
 let activeCategory = 'All';
+let lastFocus = null;
 
 function formatDate(iso){
   const d = new Date(iso);
@@ -22,19 +23,14 @@ function renderPosts(){
     return matchesCategory && matchesQuery;
   });
 
-  if(!filtered.length){
-    grid.innerHTML = `<div class="empty-state">No posts match your search yet — try a different keyword or category.</div>`;
-    return;
-  }
-
   grid.innerHTML = filtered.map(post => `
-    <article class="glass blog-card reveal in">
-      <div class="blog-thumb"><img src="${post.image}" alt="${post.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=340&fit=crop'"></div>
-      <div class="project-body">
-        <div class="blog-meta"><span>${formatDate(post.date)}</span><span>·</span><span>${post.category}</span></div>
+    <article class="edu-row">
+      <p>${formatDate(post.date)}</p>
+      <div>
         <h3>${post.title}</h3>
-        <p>${post.description}</p>
-        <button class="btn btn-outline btn-sm" onclick="openPost(${post.id})">Read more</button>
+        <p class="muted">${post.category}</p>
+        <p class="detail">${post.description}</p>
+        <button class="text-link post-more" onclick="openPost(${post.id})">Read more</button>
       </div>
     </article>
   `).join('');
@@ -59,14 +55,20 @@ function openPost(id){
   if(!post) return;
   const overlay = document.getElementById('post-modal');
   overlay.querySelector('.modal-content').innerHTML = `
-    <img src="${post.image}" alt="${post.title}" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=450&fit=crop'">
-    <div class="modal-content">
-      <div class="blog-meta"><span>${formatDate(post.date)}</span><span>·</span><span>${post.category}</span></div>
-      <h2 style="margin-bottom:16px;">${post.title}</h2>
-      <p style="color:var(--text-muted);">${post.content}</p>
-    </div>
+    <h2>${post.title}</h2>
+    <p class="muted">${formatDate(post.date)} · ${post.category}</p>
+    <p class="post-content">${post.content}</p>
   `;
   overlay.classList.add('open');
+  lastFocus = document.activeElement;
+  overlay.querySelector('.modal-close').focus();
+}
+
+function closePost(){
+  const overlay = document.getElementById('post-modal');
+  if(!overlay || !overlay.classList.contains('open')) return;
+  overlay.classList.remove('open');
+  if(lastFocus) lastFocus.focus();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -80,6 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const overlay = document.getElementById('post-modal');
   overlay?.addEventListener('click', (e) => {
-    if(e.target === overlay || e.target.closest('.modal-close')) overlay.classList.remove('open');
+    if(e.target === overlay || e.target.closest('.modal-close')) closePost();
   });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closePost(); });
 });

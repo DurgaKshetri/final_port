@@ -3,61 +3,42 @@
    Reusable, small, dependency-free functions. Comments explain intent.
    ========================================================================= */
 
-/* ---------- Theme (dark/light) ----------
-   Persisted with localStorage so a returning visitor keeps their choice.
-   This is a real, hosted static site (not a Claude.ai artifact preview),
-   so standard browser storage is the correct tool here. */
-(function initTheme(){
-  const saved = localStorage.getItem('dbk-theme');
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  const theme = saved || (prefersLight ? 'light' : 'dark');
-  document.documentElement.setAttribute('data-theme', theme);
-})();
-
-function toggleTheme(){
-  const root = document.documentElement;
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('dbk-theme', next);
-}
-
-/* ---------- Loader ---------- */
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
-  if(!loader) return;
-  setTimeout(() => loader.classList.add('hidden'), 350);
-});
-
 /* ---------- Mobile nav ---------- */
 function initNav(){
   const burger = document.getElementById('nav-burger');
   const links = document.getElementById('nav-links');
   if(burger && links){
     burger.addEventListener('click', () => {
-      burger.classList.toggle('open');
-      links.classList.toggle('open');
+      const open = links.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open);
     });
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       burger.classList.remove('open');
       links.classList.remove('open');
+      burger.setAttribute('aria-expanded', false);
     }));
   }
 
-  const nav = document.getElementById('navbar');
+  // underline the menu link for the section on screen (home page),
+  // or for the page itself (about.html -> About)
+  const menu = [...document.querySelectorAll('.nav-links a')];
+  const sections = menu.map(a => document.getElementById(a.hash.slice(1)));
+  const page = location.pathname.split('/').pop().replace('.html', '');
+  const setActive = id => menu.forEach(a => a.classList.toggle('active', a.hash === '#' + id));
+
   const onScroll = () => {
-    if(!nav) return;
-    nav.classList.toggle('scrolled', window.scrollY > 30);
     const btt = document.getElementById('back-to-top');
     if(btt) btt.classList.toggle('show', window.scrollY > 500);
+    if(!sections[0]) return setActive(page);
+    document.getElementById('navbar').classList.toggle('over-home', window.scrollY < 10);
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const line = window.innerHeight * 0.35;
+    const passed = sections.filter(s => s.getBoundingClientRect().top <= line);
+    setActive((atEnd ? sections[sections.length - 1] : passed[passed.length - 1] || sections[0]).id);
   };
-  window.addEventListener('scroll', onScroll);
+  window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
-
-  // highlight current page link
-  const path = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    if(a.getAttribute('href') === path) a.classList.add('active');
-  });
 }
 
 /* ---------- Back to top ---------- */
