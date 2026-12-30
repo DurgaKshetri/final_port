@@ -74,6 +74,7 @@ body {
     line-height: 28px;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color .25s ease, color .25s ease;
 }
 
 img,
@@ -305,6 +306,41 @@ code {
     margin-left: auto;
 }
 
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+    background: var(--bg);
+    transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--link);
+    border-color: var(--link);
+    transform: rotate(8deg);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle svg circle,
+.theme-toggle svg path {
+    vector-effect: non-scaling-stroke;
+}
+
 .nav-burger {
     display: none;
     width: 44px;
@@ -378,7 +414,7 @@ code {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url('../home-background.jpg') center / cover no-repeat;
+    background: url('../pictures/home-background.jpg') center / cover no-repeat;
     opacity: .16;
 }
 
@@ -465,13 +501,14 @@ code {
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, .18);
 }
 
 .hero-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 34%;
+    object-position: 50% 38%;
 }
 
 .hero-cta {
@@ -502,10 +539,33 @@ code {
 
 /* ---------- Projects ---------- */
 
+.cnn-project {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.cnn-project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('../pictures/projectcnn.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
 .project {
     display: grid;
     grid-template-columns: 5fr 7fr;
     gap: 64px;
+}
+
+.projects-section > .wrap > .project + .project {
+    margin-top: var(--section);
 }
 
 .project h3 {
@@ -514,6 +574,22 @@ code {
     font-size: 1.8125rem;
     line-height: 37px;
     letter-spacing: -.015em;
+}
+
+[data-theme="light"] .project h3,
+[data-theme="light"] .project-card h3,
+[data-theme="light"] .project-modal h2 {
+    color: var(--blue);
+}
+
+.glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+[data-theme="light"] .glass,
+[data-theme="light"] .network {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .06);
 }
 
 .project h4 {
@@ -620,6 +696,30 @@ code {
 
 
 /* ---------- Skills ---------- */
+
+.skills-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.skills-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url('../pictures/skills.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.skills-section > .wrap {
+    position: relative;
+    z-index: 1;
+}
 
 .skills {
     display: grid;

@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   grid.innerHTML = approved.map(c => `
-    <article class="glass cert-card reveal in">
+    <article class="glass cert-card reveal">
       <div class="cert-thumb"><img src="${c.image}" alt="${c.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&h=380&fit=crop'"></div>
       <div class="cert-body">
         <h3>${c.title}</h3>

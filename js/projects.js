@@ -23,7 +23,7 @@ function renderProjects() {
     }
 
     grid.innerHTML = filtered.map(p => `
-    <article class="glass project-card reveal in">
+    <article class="glass project-card reveal">
       <div class="project-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=380&fit=crop'"></div>
       <div class="project-body">
         <div class="cat">${p.category}</div>

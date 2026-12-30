@@ -80,8 +80,18 @@ function initTyping(){
 
 /* ---------- Scroll reveal ---------- */
 function initReveal(){
-  const targets = document.querySelectorAll('.reveal, .reveal-stagger');
-  if(!targets.length) return;
+  const targets = new Set(document.querySelectorAll(
+    '.reveal, .reveal-stagger, .hero-grid, .hero-cta, .section > .wrap > h2, .page-head .wrap > *, .page-body .wrap > :not(.project)'
+  ));
+  targets.forEach(target => target.classList.add('reveal'));
+  if(!targets.size) return;
+
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(!('IntersectionObserver' in window) || motionPreference.matches){
+    targets.forEach(target => target.classList.add('in'));
+    return;
+  }
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if(entry.isIntersecting){
@@ -89,8 +99,20 @@ function initReveal(){
         io.unobserve(entry.target);
       }
     });
-  }, {threshold:0.15});
-  targets.forEach(t => io.observe(t));
+  }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+  const observe = target => {
+    if(!target.classList.contains('in')) io.observe(target);
+  };
+  targets.forEach(observe);
+
+  document.querySelectorAll('#blog-grid, #projects-grid, #cert-grid').forEach(grid => {
+    const observeItems = () => [...grid.children].forEach(item => {
+      item.classList.add('reveal');
+      observe(item);
+    });
+    new MutationObserver(observeItems).observe(grid, {childList:true});
+    observeItems();
+  });
 }
 
 /* ---------- Animated skill bars ---------- */
